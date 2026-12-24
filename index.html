@@ -1,13 +1,201 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bo-Yi Lin, race strategy and vehicle dynamics engineer</title>
+<meta name="description" content="Race strategy software, vehicle dynamics and machine learning for motorsport. Maker of Race Strategy for Sim Racing.">
+<link rel="canonical" href="https://bokiiiiiii.github.io/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bo-Yi Lin">
+<meta property="og:description" content="Race strategy software, vehicle dynamics and machine learning for motorsport.">
+<meta property="og:url" content="https://bokiiiiiii.github.io/">
+<meta property="og:image" content="https://bokiiiiiii.github.io/images/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bo-Yi Lin","url":"https://bokiiiiiii.github.io/","sameAs":["https://github.com/bokiiiiiii","https://www.linkedin.com/in/boki1027/","https://scholar.google.com/citations?user=XX8INFsAAAAJ","https://orcid.org/0009-0002-8720-2774"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap" aria-label="Main">
+  <a href="#race-strategy">Race Strategy</a>
+  <a href="#projects">Projects</a>
+  <a href="#papers">Papers</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
 
+<main id="main">
+<header class="wrap hero">
+  <div>
+    <h1>Bo-Yi Lin</h1>
+    <p class="lead">I work on race strategy and vehicle dynamics, and write the software for both. <span data-from="2027-01-11" data-then="I am a Vehicle Dynamics and Simulation Engineer at Canopy Simulations.">I join Canopy Simulations as a Vehicle Dynamics and Simulation Engineer in January 2027.</span></p>
+  </div>
+  <img src="/images/bo-yi-lin.webp" width="565" height="565" alt="Portrait of Bo-Yi Lin">
+</header>
+
+<section class="wrap" aria-label="Career so far">
+<!-- stint-chart -->
+</section>
+
+<section class="product" id="race-strategy">
+  <div class="wrap">
+    <div class="product-head">
+      <h2>Race Strategy<br>for Sim Racing</h2>
+      <div>
+        <p>My pit strategy app for Le Mans Ultimate. It works out which lap to stop, how much energy to add and which tyres to take, and updates the answer every lap from your own pace and the timing of the whole field.</p>
+        <p>It runs as an overlay, on a phone, on a second monitor or as spoken calls. The core is written in Rust and reads the game’s live telemetry.</p>
+        <!-- When the store page is live, turn this line into a link to it. -->
+        <p class="steam">Coming to Steam in Early Access</p>
+        <p class="actions"><a class="button" href="https://racestrategy.pages.dev/">Visit the website</a><a href="https://discord.gg/shaFvXktwt">Join the Discord</a><a href="https://racestrategy.pages.dev/manual/">Read the manual</a></p>
+      </div>
+    </div>
+    <img class="screen" src="/images/race-strategy.webp" width="1920" height="1080" alt="The Race tab during the demo race. It calls for a stop on lap 35 and shows the next stops, the rain forecast, what-if options and finishing chances.">
+    <figure class="trailer">
+      <video controls preload="none" width="1920" height="1080" poster="/images/race-strategy-trailer.webp" aria-label="Race Strategy trailer"><source src="https://racestrategy.pages.dev/i/trailer.mp4" type="video/mp4"></video>
+      <figcaption>Trailer, 37 seconds. The picture above is the demo race that comes with the app.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2>Projects</h2>
+
+  <article class="f1">
+    <div class="text">
+      <h3>F1 Data Analysis</h3>
+      <p>Pulls the timing and telemetry after every Grand Prix and turns it into a set of charts for Instagram. Tyre degradation is fitted with Gaussian processes, and pit strategies are compared by Monte Carlo simulation.</p>
+      <p class="links"><a href="https://github.com/bokiiiiiii/Formula-1-Data-Analysis">Code on GitHub</a><a href="https://www.instagram.com/f1.data.analysis/">@f1.data.analysis</a></p>
+    </div>
+    <div class="plots">
+      <figure><img loading="lazy" src="/images/f1-tyre-degradation.webp" width="900" height="1125" alt="Fuel-corrected lap time against stint lap for each compound, with Gaussian process trendlines"><figcaption>Tyre degradation, Abu Dhabi 2026</figcaption></figure>
+      <figure><img loading="lazy" src="/images/f1-team-pace.webp" width="900" height="1125" alt="Box plot of race lap times for each team, ordered by median pace"><figcaption>Team pace ranking</figcaption></figure>
+      <figure><img loading="lazy" src="/images/f1-speed-map.webp" width="900" height="1125" alt="Heat map of speed by track distance and lap number"><figcaption>Speed around the lap, over the race</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="replay">
+    <div class="shots">
+      <img loading="lazy" src="/images/f1-race-replay.webp" width="1500" height="935" alt="F1 Race Replay showing Silverstone with car positions, driver telemetry and a leaderboard">
+      <img loading="lazy" src="/images/f1-race-replay-tyres.png" width="316" height="665" alt="Leaderboard with a tyre ring beside each driver that empties as the tyre wears">
+    </div>
+    <div class="text">
+      <h3>F1 Race Replay</h3>
+      <p>An open source replay viewer by Tom Shaw. I added the tyre model: a Bayesian state-space model with a Kalman filter that estimates how much life each tyre has left. The ring beside each driver empties as the tyre wears.</p>
+      <p class="links"><a href="https://github.com/IAmTomShaw/f1-race-replay/pull/177">My merged pull request</a><a href="https://github.com/IAmTomShaw/f1-race-replay">Project on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="agent">
+    <div class="text">
+      <h3>Sim racing driving agent</h3>
+      <p>A reinforcement learning agent for Assetto Corsa Competizione, trained with PPO on live telemetry. The small window compares its throttle, brake and steering with yours while you drive.</p>
+      <p class="links"><a href="https://github.com/bokiiiiiii/Sim-Racing-Game-Reinforcement-Learning-Driving-Agent-and-Telemetry-Data-Analysis">Code on GitHub</a></p>
+    </div>
+    <img loading="lazy" src="/images/acc-agent.webp" width="1272" height="1050" alt="Cockpit view in Assetto Corsa Competizione with a window showing the throttle, brake and steering difference from the agent">
+  </article>
+
+  <div class="small">
+    <article>
+      <h3>Suspension performance prediction</h3>
+      <p>Simulates two and three-axle vehicles on ISO 8608 roads, then trains a multi-task network to predict the result.</p>
+      <p class="links"><a href="https://github.com/bokiiiiiii/Deep-Learning-Based-Suspension-Dynamic-Performance-Prediction">Code on GitHub</a><a href="#paper-suspension">The paper</a></p>
+    </article>
+    <article>
+      <h3>Centrifugal clutch engagement</h3>
+      <p>A MATLAB model of a two-speed automatic, and a network that predicts engagement from spring preload and shoe mass.</p>
+      <p class="links"><a href="https://github.com/bokiiiiiii/Analysis-of-Centrifugal-Clutches-in-Automatic-Transmissions-with-Deep-Learning-Engagement-Prediction">Code on GitHub</a><a href="#paper-clutch">The paper</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap split" id="papers">
+  <div>
+    <h2>Papers</h2>
+    <p class="links"><a href="https://scholar.google.com/citations?user=XX8INFsAAAAJ">Google Scholar</a><a href="https://orcid.org/0009-0002-8720-2774">ORCID</a></p>
+  </div>
+  <ol class="entries" role="list">
+    <li id="paper-crossover">
+      <h3><a href="https://arxiv.org/abs/2611.14538">A Hidden Markov Analysis of Wet-Weather Tyre Crossover in Formula One</a></h3>
+      <p class="meta">Bo-Yi Lin and Michka Sharpe. arXiv preprint, 2026.</p>
+      <p>When should you leave slicks as the rain arrives? A look back at the 2024 British Grand Prix, where a rule using both the track state and the lost pace chose lap 27, the most common choice among the teams.</p>
+    </li>
+    <li id="paper-suspension">
+      <h3><a href="https://doi.org/10.4271/15-18-03-0014">Deep Learning-Based Prediction of Suspension Dynamics Performance in Multi-Axle Vehicles</a></h3>
+      <p class="meta">Bo-Yi Lin and Kai-Chun Lin. SAE International Journal of Passenger Vehicle Systems 18(3), 2025.</p>
+    </li>
+    <li id="paper-clutch">
+      <h3><a href="https://doi.org/10.1504/IJCAST.2025.147074">Analysis of Centrifugal Clutches in Two-Speed Automatic Transmissions with Multilayer Perceptron Neural Network-Based Engagement Prediction</a></h3>
+      <p class="meta">Bo-Yi Lin and Kai-Chun Lin. International Journal of Complexity in Applied Science and Technology 1(4), 350–363, 2025.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap split" id="experience">
+  <h2>Experience</h2>
+  <ol class="entries dated" role="list">
+    <li id="canopy">
+      <p class="when"><span data-from="2027-01-11" data-then="Since January 2027">From January 2027</span></p>
+      <div><h3>Vehicle Dynamics and Simulation Engineer</h3><p class="meta">Canopy Simulations</p></div>
+    </li>
+    <li id="974">
+      <p class="when">Since December 2026</p>
+      <div><h3>Race Strategist</h3><p class="meta">974 E-Sports</p>
+      <p>Endurance strategy for the team’s Le Mans Ultimate races: pit windows, driver rotation, tyre allocation and lift-and-coast targets.</p></div>
+    </li>
+    <li id="foxtron">
+      <p class="when">August 2023 to August 2025</p>
+      <div><h3>Software Engineer, then Senior Software Engineer</h3><p class="meta">Foxtron Vehicle Technologies</p>
+      <p>Model-based control for electric vehicles in MATLAB/Simulink, covering the powertrain, tyre pressure monitoring and DKC encryption, within AUTOSAR and ISO 26262. Automating the MiL and HiL tests in CI cut validation time by 90%.</p></div>
+    </li>
+    <li id="logitech">
+      <p class="when">July to December 2022</p>
+      <div><h3>Racing Simulator Development Intern</h3><p class="meta">Logitech G</p>
+      <p>Designed and modelled brake and clutch pedal mechanisms that reproduce the force feedback of a real car.</p></div>
+    </li>
+    <li id="ntu-racing">
+      <p class="when">September 2020 to December 2022</p>
+      <div><h3>Head of Aerodynamics</h3><p class="meta">NTU Racing, Formula Student</p>
+      <p>Wrote a closed-loop aerofoil optimiser that runs its own CFD iterations and raised C<sub>L</sub>/C<sub>D</sub> by 60%.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap split" id="education">
+  <h2>Education</h2>
+  <ol class="entries dated" role="list">
+    <li id="cranfield">
+      <p class="when">September 2025 to September 2026</p>
+      <div><h3>MSc Advanced Motorsport Engineering</h3><p class="meta">Cranfield University, 74.2/100</p>
+      <p>Thesis with Cadillac Hertz Team JOTA: A Machine Learning Framework for WEC Race Strategy Optimisation.</p></div>
+    </li>
+    <li id="ntu">
+      <p class="when">September 2017 to July 2023</p>
+      <div><h3>MSc Mechanical Engineering and BSc Physics</h3><p class="meta">National Taiwan University, GPA 4.11/4.30</p>
+      <p>Thesis: Suspension Dynamic Performance Analysis of Multi-axle Vehicles.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap split" id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Programming</dt><dd>Python, C/C++, Rust, MATLAB/Simulink, CAPL, LaTeX</dd>
+    <dt>Data tools</dt><dd>HH Timing, MoTeC i2, ATLAS, Pi Toolbox, INCA, CANoe</dd>
+    <dt>Certificates</dt><dd><a href="https://academy.motorsportengineer.net/certificates/4v5mutlknm">Race Strategy for Endurance Racing</a> and <a href="https://academy.motorsportengineer.net/certificates/vpxemmvc8c">Performance Engineering in F1</a> from Motorsport Engineer, Motorsport Engineering Seminar from Monlau Motorsport, Machine Learning from Udemy</dd>
+  </dl>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="mail"><a href="mailto:boki1027uk@gmail.com">boki1027uk@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/boki1027/">LinkedIn</a><a href="https://github.com/bokiiiiiii">GitHub</a><a href="https://scholar.google.com/citations?user=XX8INFsAAAAJ">Google Scholar</a><a href="https://www.instagram.com/f1.data.analysis/">Instagram</a></p>
+    <p class="meta">Milton Keynes, United Kingdom</p>
+  </div>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
